@@ -29,6 +29,7 @@ int main(){
     for(int i=0;i<size; i++){
         cout<<array[i]<<" ";
     }
+    
     cout<<endl<<"Sum : "<<sum(array, size);
     cout<<endl<<"Average : "<<average(array,size);
     delete[] array;
