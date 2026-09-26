@@ -27,7 +27,6 @@ class student{
         }
 
 };
-
 int main(){
     string* name= new string;
     int* age = new int;
@@ -46,7 +45,6 @@ int main(){
     delete name;
     delete age;
     delete marks;
-
     s1 = nullptr;
     name = nullptr;
     age = nullptr;

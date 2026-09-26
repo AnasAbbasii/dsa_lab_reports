@@ -1,7 +1,6 @@
 #include<iostream> 
 #include<string>
 using namespace std;
-
 class employee{
     private:
         string name;
@@ -18,10 +17,8 @@ class employee{
             cout<<"> Age : "<<age<<endl;
             float totalsalary = salary + (salary/10);
             cout<<"> Total Salary (10% bonus) : "<<totalsalary;
-
         }
 };
-
 int main(){
     string* name = new string;
     int* age = new int;
@@ -35,7 +32,6 @@ int main(){
     cin>>*salary;
     employee* emp = new employee(*name, *age, *salary);
     emp->display();
-
     delete emp;
     delete name;
     delete age;
@@ -44,6 +40,5 @@ int main(){
     name = nullptr;
     age = nullptr;
     salary = nullptr;
-
     return 0;
 }
