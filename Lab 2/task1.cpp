@@ -56,7 +56,7 @@ class LinkedList{
             cout<<"Insert "<<value<< " at beginning : ";
             display();
         }
-        void insertatend(int value){
+        void insert(int value){
             Node* newnode = new Node(value);
             if(head!=nullptr){
                 Node* temp = head;
@@ -78,7 +78,7 @@ class LinkedList{
                     insertatbeginning(value);
                 }
                 else if(position == count()+1){
-                    insertatend(value);
+                    insert(value);
                 }
                 else{
                     Node* newnode = new Node(value);
@@ -100,6 +100,26 @@ class LinkedList{
             }
         }
 };
+
 int main(){
-    
+    LinkedList* list = new LinkedList;
+    list->insert(10);
+    list->insert(20);
+    list->insert(30);
+    system("cls");
+    cout << "Initial List: ";
+    list->display();
+    cout << endl;
+
+    list->insertatbeginning(5);
+    cout << endl;
+
+    list->insert(40);
+    cout << endl;
+
+    list->insertatposition(15, 3);
+    cout << endl;
+
+    delete list;
+    return 0;
 }
