@@ -10,7 +10,7 @@ public:
         id=patientID;
         priority=patientPriority;
         duration=serviceDuration;
-        next=nullptr;
+        next=NULL;
     }
 };
 class PatientQueue{
@@ -20,15 +20,15 @@ private:
     Node* current;
 public:
     PatientQueue(){
-        head=nullptr;
-        tail=nullptr;
-        current=nullptr;
+        head=NULL;
+        tail=NULL;
+        current=NULL;
     }
     bool isEmpty(){
-        return head==nullptr;
+        return head==NULL;
     }
     bool SearchID(int id){
-        if(head==nullptr){
+        if(head==NULL){
             return false;
         }
         Node* temp=head;
@@ -50,7 +50,7 @@ public:
             return;
         }
         Node* newnode=new Node(id,priority,duration);
-        if(head==nullptr){
+        if(head==NULL){
             head=tail=current=newnode;
             tail->next=head;
         }
@@ -70,7 +70,7 @@ public:
         cout<<"Patient registered successfully"<<endl;
     }
     void ServeNext(){
-        if(head==nullptr){
+        if(head==NULL){
             cout<<"Patient queue is empty"<<endl;
             return;
         }
@@ -79,7 +79,7 @@ public:
         cout<<"Next Patient ID: "<<current->id<<endl;
     }
     void RemovePatient(int id){
-        if(head==nullptr){
+        if(head==NULL){
             cout<<"Patient queue is empty"<<endl;
             return;
         }
@@ -89,7 +89,7 @@ public:
             if(temp->id==id){
                 if(head==tail){
                     delete temp;
-                    head=tail=current=nullptr;
+                    head=tail=current=NULL;
                     cout<<"Patient removed successfully"<<endl;
                     return;
                 }
@@ -118,7 +118,7 @@ public:
         cout<<"Patient ID not found"<<endl;
     }
     void SearchPatient(int id){
-        if(head==nullptr){
+        if(head==NULL){
             cout<<"Patient queue is empty"<<endl;
             return;
         }
@@ -138,7 +138,7 @@ public:
         cout<<"Patient ID not found"<<endl;
     }
     void Display(){
-        if(head==nullptr){
+        if(head==NULL){
             cout<<"Patient queue is empty"<<endl;
             return;
         }
@@ -152,7 +152,7 @@ public:
         }while(temp!=current);
     }
     void CountAndDuration(){
-        if(head==nullptr){
+        if(head==NULL){
             cout<<"Number of waiting patients: 0"<<endl;
             cout<<"Total estimated waiting-service duration: 0"<<endl;
             return;
@@ -169,7 +169,7 @@ public:
         cout<<"Total estimated waiting-service duration: "<<totalDuration<<endl;
     }
     ~PatientQueue(){
-        if(head==nullptr){
+        if(head==NULL){
             return;
         }
         Node* temp=head->next;
@@ -179,7 +179,7 @@ public:
             temp=nextnode;
         }
         delete head;
-        head=tail=current=nullptr;
+        head=tail=current=NULL;
     }
 };
 int main(){
